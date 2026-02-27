@@ -68,14 +68,14 @@ const Navbar = () => {
                   Cart
                 </Link>
                 <Link href={`/user`}>
-                  Login
+                  Profile
                 </Link>
               </div>
             </div>
             <div className='p-2 m-2 border-t-2 border-stone-400 flex justify-center gap-10'>
 
-              {catalog.map((value) => (
-                <Link className='capitalize text-stone-700 hover:text-black' href={`/products?cat=${value.name}`}>{value.name}</Link>
+              {catalog.map((value, index) => (
+                <Link key={index} className='capitalize text-stone-700 hover:text-black' href={`/products?cat=${value.name}`}>{value.name}</Link>
 
               ))}
               
@@ -105,7 +105,7 @@ const Navbar = () => {
               <div className='flex gap-2'>
                 <Link href={`/cart`}>Cart</Link>
                 <div className='text-[grey]'>|</div>
-                <Link href={`/login`}>Profile</Link>
+                <Link href={`/user`}>Profile</Link>
               
               </div>
             </div>
@@ -144,6 +144,17 @@ const Navbar = () => {
             pad?.classList.add("hidden")
           }
           }>Cancel</button>
+          <br /><br />
+          <div className='flex flex-col'>
+            {catalog.map((value, index) => (
+              <Link className='ml-4 capitalize border-b-1 border-black' key={index} href={`products?cat=${value.name}`}
+              onClick={() => {
+                
+                let pad = document.getElementById("pad")
+                pad?.classList.add("hidden")
+              }}>{value.name}</Link> 
+            ))}
+          </div>
           
         </div>
     </>
