@@ -86,7 +86,7 @@ const Navbar = () => {
               <div className='flex gap-2'>
                 <Link href={`/cart`}>Cart</Link>
                 <div className='text-[grey]'>|</div>
-                <Link href={`/login`}>Login</Link>
+                <Link href={`/login`}>Profile</Link>
               
               </div>
             </div>
@@ -94,10 +94,25 @@ const Navbar = () => {
           
             
             <div className='flex  bg-red-300 w-full mt-1'>
-              <input className='w-full border-2 border-black' type="text" placeholder='Search for Products'/>
-               <div className='w-[35px] h-[35px] p-1 bg-red-600 cursor-pointer'>
+                
+              <input 
+              className='w-[500px] border-2 border-black'
+              type="search" 
+              placeholder=' Search for products'
+              onChange={(event) => setProduct(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                    console.log("product ", product)
+                    router.push(`/products?cat=${product}`)
+                }
+              }}
+              />
+               <button className='w-[35px] h-[35px] p-1 bg-red-600 cursor-pointer' onClick={() => {
+                 router.push(`/products?cat=${product}`)
+                 
+               }}>
                 <img width={'30px'} src="/icons/glass12.png" alt="search" />
-              </div>
+              </button>
             </div>
 
         </nav>
